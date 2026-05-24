@@ -1,0 +1,29 @@
+{
+  "name": "relay",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Order coordination service for a multi-vendor marketplace — NestJS + Next.js + in-process event bus",
+  "license": "MIT",
+  "packageManager": "pnpm@9.15.2",
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "dev": "pnpm -r --parallel --filter \"./apps/*\" dev",
+    "dev:api": "pnpm --filter @relay/api dev",
+    "dev:console": "pnpm --filter @relay/console dev",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "db:migrate": "pnpm --filter @relay/api db:migrate",
+    "db:seed": "pnpm --filter @relay/api db:seed"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "1.9.4",
+    "typescript": "5.6.3"
+  }
+}
