@@ -48,13 +48,13 @@ export class EventBus {
    */
   on<T extends EventType>(type: T, handler: EventHandler<T>): () => void {
     const existing = this.handlers.get(type) ?? [];
-    existing.push(handler as EventHandler<EventType>);
+    existing.push(handler as unknown as EventHandler<EventType>);
     this.handlers.set(type, existing);
 
     return () => {
       const list = this.handlers.get(type);
       if (!list) return;
-      const idx = list.indexOf(handler as EventHandler<EventType>);
+      const idx = list.indexOf(handler as unknown as EventHandler<EventType>);
       if (idx >= 0) {
         list.splice(idx, 1);
       }
@@ -84,7 +84,7 @@ export class EventBus {
     });
 
     const results = await Promise.allSettled(
-      list.map((h) => Promise.resolve(h(event as EventOfType<typeof event.type>))),
+      list.map(async (h) => h(event as EventOfType<typeof event.type>)),
     );
 
     const failures = results.flatMap((r) => (r.status === 'rejected' ? [r.reason] : []));
