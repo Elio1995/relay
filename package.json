@@ -14,7 +14,7 @@
     "dev:api": "pnpm --filter @relay/api dev",
     "dev:console": "pnpm --filter @relay/console dev",
     "test": "pnpm -r test",
-    "typecheck": "pnpm -r typecheck",
+    "typecheck": "pnpm --filter @relay/types build && pnpm --filter @relay/events build && pnpm -r typecheck",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "db:up": "docker compose up -d db",

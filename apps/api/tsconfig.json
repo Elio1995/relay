@@ -8,11 +8,6 @@
     "emitDecoratorMetadata": true,
     "outDir": "./dist",
     "rootDir": "./",
-    "baseUrl": "./",
-    "paths": {
-      "@relay/types": ["../../packages/types/src"],
-      "@relay/events": ["../../packages/events/src"]
-    },
     "noUncheckedIndexedAccess": false
   },
   "include": ["src/**/*", "scripts/**/*", "test/**/*"],

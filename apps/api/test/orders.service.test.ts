@@ -50,19 +50,19 @@ describe('OrdersService.create', () => {
     });
 
     const dataSource = { transaction } as unknown as ConstructorParameters<typeof OrdersService>[2];
-    const auditService = { record: vi.fn(async () => undefined) } as unknown as ConstructorParameters<
-      typeof OrdersService
-    >[3];
+    const auditService = {
+      record: vi.fn(async (_input: unknown) => undefined),
+    };
     const eventsService = {
-      emit: vi.fn(async () => true),
-    } as unknown as ConstructorParameters<typeof OrdersService>[4];
+      emit: vi.fn(async (_input: { type: string; orderId: string; payload: unknown }) => true),
+    };
 
     const service = new OrdersService(
       orderRepo as unknown as ConstructorParameters<typeof OrdersService>[0],
       itemRepo as unknown as ConstructorParameters<typeof OrdersService>[1],
       dataSource,
-      auditService,
-      eventsService,
+      auditService as unknown as ConstructorParameters<typeof OrdersService>[3],
+      eventsService as unknown as ConstructorParameters<typeof OrdersService>[4],
     );
 
     return { service, orderRepo, itemRepo, eventsService };
