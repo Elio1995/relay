@@ -1,10 +1,10 @@
 import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { type Repository } from 'typeorm';
+import type { Repository } from 'typeorm';
 
 import { AuditService } from '../audit/audit.service';
 
-import { CreateVendorDto } from './dto/create-vendor.dto';
+import type { CreateVendorDto } from './dto/create-vendor.dto';
 import { Vendor } from './vendor.entity';
 
 @Injectable()
@@ -31,7 +31,10 @@ export class VendorsService {
     return this.vendorRepo.findOne({ where: { slug } });
   }
 
-  async create(dto: CreateVendorDto, actor: { id: string | null; email: string | null }): Promise<Vendor> {
+  async create(
+    dto: CreateVendorDto,
+    actor: { id: string | null; email: string | null },
+  ): Promise<Vendor> {
     const existing = await this.vendorRepo.findOne({ where: { slug: dto.slug } });
     if (existing) {
       throw new ConflictException(`Vendor with slug "${dto.slug}" already exists`);

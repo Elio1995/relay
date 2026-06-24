@@ -3,8 +3,8 @@ import { DataSource, type DataSourceOptions } from 'typeorm';
 import { AuditLog } from './modules/audit/audit-log.entity';
 import { OrderEvent } from './modules/events/order-event.entity';
 import { Fulfillment } from './modules/fulfillments/fulfillment.entity';
-import { Order } from './modules/orders/order.entity';
 import { OrderItem } from './modules/orders/order-item.entity';
+import { Order } from './modules/orders/order.entity';
 import { Vendor } from './modules/vendors/vendor.entity';
 
 /**

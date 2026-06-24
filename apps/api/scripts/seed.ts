@@ -13,13 +13,13 @@
 import 'reflect-metadata';
 import { Logger } from '@nestjs/common';
 
-import { AppDataSource } from '../src/data-source';
 import { ORDER_STATUS_TRANSITIONS } from '../src/common/constants';
+import { AppDataSource } from '../src/data-source';
 import { AuditLog } from '../src/modules/audit/audit-log.entity';
-import { Fulfillment } from '../src/modules/fulfillments/fulfillment.entity';
 import { OrderEvent } from '../src/modules/events/order-event.entity';
-import { Order } from '../src/modules/orders/order.entity';
+import { Fulfillment } from '../src/modules/fulfillments/fulfillment.entity';
 import { OrderItem } from '../src/modules/orders/order-item.entity';
+import { Order } from '../src/modules/orders/order.entity';
 import { Vendor } from '../src/modules/vendors/vendor.entity';
 
 const logger = new Logger('seed');
@@ -55,9 +55,7 @@ const ORDERS: OrderSeed[] = [
   {
     customerEmail: 'bob@example.com',
     status: 'dispatched',
-    items: [
-      { vendorSlug: 'cedar-goods', sku: 'MUG-CERAMIC', qty: 4, priceCents: 1200 },
-    ],
+    items: [{ vendorSlug: 'cedar-goods', sku: 'MUG-CERAMIC', qty: 4, priceCents: 1200 }],
   },
   {
     customerEmail: 'carol@example.com',
@@ -71,16 +69,12 @@ const ORDERS: OrderSeed[] = [
   {
     customerEmail: 'dan@example.com',
     status: 'received',
-    items: [
-      { vendorSlug: 'cedar-goods', sku: 'PEN-FINELINER', qty: 6, priceCents: 350 },
-    ],
+    items: [{ vendorSlug: 'cedar-goods', sku: 'PEN-FINELINER', qty: 6, priceCents: 350 }],
   },
   {
     customerEmail: 'erin@example.com',
     status: 'failed',
-    items: [
-      { vendorSlug: 'atlas-apparel', sku: 'SOCKS-WOOL', qty: 2, priceCents: 1500 },
-    ],
+    items: [{ vendorSlug: 'atlas-apparel', sku: 'SOCKS-WOOL', qty: 2, priceCents: 1500 }],
   },
 ];
 
@@ -114,10 +108,7 @@ async function seedOrders(vendors: Map<string, Vendor>): Promise<void> {
       const orderRepo = manager.getRepository(Order);
       const itemRepo = manager.getRepository(OrderItem);
 
-      const totalCents = o.items.reduce(
-        (sum, item) => sum + item.qty * item.priceCents,
-        0,
-      );
+      const totalCents = o.items.reduce((sum, item) => sum + item.qty * item.priceCents, 0);
       const order = await orderRepo.save(
         orderRepo.create({
           customerEmail: o.customerEmail,

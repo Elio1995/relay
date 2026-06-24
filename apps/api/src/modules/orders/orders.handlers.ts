@@ -1,8 +1,8 @@
 import { Inject, Injectable, type OnModuleInit } from '@nestjs/common';
 import { InjectDataSource } from '@nestjs/typeorm';
-import { deriveIdempotencyKey, type EventBus } from '@relay/events';
+import { type EventBus, deriveIdempotencyKey } from '@relay/events';
 import { Logger as PinoLogger } from 'nestjs-pino';
-import { type DataSource } from 'typeorm';
+import type { DataSource } from 'typeorm';
 
 import { EVENT_BUS } from '../events/event-bus.provider';
 import { EventsService } from '../events/events.service';

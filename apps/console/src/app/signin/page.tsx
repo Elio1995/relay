@@ -1,10 +1,10 @@
 import { redirect } from 'next/navigation';
 
-import { signIn } from '@/lib/auth';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { signIn } from '@/lib/auth';
 
 async function signInAction(formData: FormData): Promise<void> {
   'use server';
@@ -39,7 +39,13 @@ export default function SigninPage() {
             </div>
             <div className="space-y-2">
               <Label htmlFor="password">Password</Label>
-              <Input id="password" name="password" type="password" required placeholder="••••••••" />
+              <Input
+                id="password"
+                name="password"
+                type="password"
+                required
+                placeholder="••••••••"
+              />
             </div>
             <Button type="submit" className="w-full">
               Sign in

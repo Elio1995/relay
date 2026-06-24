@@ -73,9 +73,7 @@ export class Init1716595200000 implements MigrationInterface {
     await queryRunner.query(
       'CREATE UNIQUE INDEX "fulfillments_order_vendor_uniq" ON "fulfillments" ("order_id", "vendor_id")',
     );
-    await queryRunner.query(
-      'CREATE INDEX "fulfillments_status_idx" ON "fulfillments" ("status")',
-    );
+    await queryRunner.query('CREATE INDEX "fulfillments_status_idx" ON "fulfillments" ("status")');
 
     await queryRunner.query(`
       CREATE TABLE "order_events" (

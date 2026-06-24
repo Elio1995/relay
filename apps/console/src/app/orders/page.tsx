@@ -3,7 +3,14 @@ import Link from 'next/link';
 import { Nav } from '@/components/nav';
 import { OrderStatusBadge } from '@/components/status-badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
 import { api } from '@/lib/api';
 import { formatCents, relativeTime } from '@/lib/utils';
 
@@ -46,10 +53,7 @@ export default async function OrdersPage() {
                   orders.map((order) => (
                     <TableRow key={order.id}>
                       <TableCell className="font-mono text-xs">
-                        <Link
-                          href={`/orders/${order.id}`}
-                          className="text-primary hover:underline"
-                        >
+                        <Link href={`/orders/${order.id}`} className="text-primary hover:underline">
                           {order.id.slice(0, 8)}
                         </Link>
                       </TableCell>

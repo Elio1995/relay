@@ -3,8 +3,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 
 import { AuditModule } from '../audit/audit.module';
 
-import { EventsController } from './events.controller';
 import { EventBusProvider } from './event-bus.provider';
+import { EventsController } from './events.controller';
 import { EventsService } from './events.service';
 import { OrderEvent } from './order-event.entity';
 

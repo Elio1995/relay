@@ -2,9 +2,9 @@ import { Controller, Get } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import {
   HealthCheck,
-  HealthCheckService,
-  MemoryHealthIndicator,
-  TypeOrmHealthIndicator,
+  type HealthCheckService,
+  type MemoryHealthIndicator,
+  type TypeOrmHealthIndicator,
 } from '@nestjs/terminus';
 
 @ApiTags('health')

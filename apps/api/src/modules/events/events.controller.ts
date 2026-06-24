@@ -2,7 +2,7 @@ import { Controller, Get, NotFoundException, Param, ParseUUIDPipe } from '@nestj
 import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 
 import { EventsService } from './events.service';
-import { OrderEvent } from './order-event.entity';
+import type { OrderEvent } from './order-event.entity';
 
 @ApiTags('events')
 @Controller('orders/:orderId/events')

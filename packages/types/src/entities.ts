@@ -4,19 +4,9 @@
  * one-for-one, with `Date` fields encoded as ISO-8601 strings on the wire.
  */
 
-export type OrderStatus =
-  | 'received'
-  | 'splitting'
-  | 'dispatched'
-  | 'completed'
-  | 'failed';
+export type OrderStatus = 'received' | 'splitting' | 'dispatched' | 'completed' | 'failed';
 
-export type FulfillmentStatus =
-  | 'pending'
-  | 'accepted'
-  | 'rejected'
-  | 'shipped'
-  | 'delivered';
+export type FulfillmentStatus = 'pending' | 'accepted' | 'rejected' | 'shipped' | 'delivered';
 
 export interface Vendor {
   id: string;

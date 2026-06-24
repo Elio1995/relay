@@ -1,9 +1,9 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { type EventBus, deriveIdempotencyKey, type IdempotencyKeyParts } from '@relay/events';
+import { type EventBus, type IdempotencyKeyParts, deriveIdempotencyKey } from '@relay/events';
 import type { EventType, RelayEvent } from '@relay/types';
 import { Logger as PinoLogger } from 'nestjs-pino';
-import { type EntityManager, type Repository } from 'typeorm';
+import type { EntityManager, Repository } from 'typeorm';
 import { v4 as uuidv4 } from 'uuid';
 
 import { AuditService } from '../audit/audit.service';

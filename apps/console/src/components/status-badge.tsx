@@ -2,7 +2,10 @@ import { Badge } from '@/components/ui/badge';
 
 import type { FulfillmentStatus, OrderStatus } from '@relay/types';
 
-const ORDER_VARIANT: Record<OrderStatus, 'default' | 'secondary' | 'destructive' | 'success' | 'warning'> = {
+const ORDER_VARIANT: Record<
+  OrderStatus,
+  'default' | 'secondary' | 'destructive' | 'success' | 'warning'
+> = {
   received: 'secondary',
   splitting: 'warning',
   dispatched: 'default',
@@ -10,7 +13,10 @@ const ORDER_VARIANT: Record<OrderStatus, 'default' | 'secondary' | 'destructive'
   failed: 'destructive',
 };
 
-const FULFILLMENT_VARIANT: Record<FulfillmentStatus, 'default' | 'secondary' | 'destructive' | 'success' | 'warning'> = {
+const FULFILLMENT_VARIANT: Record<
+  FulfillmentStatus,
+  'default' | 'secondary' | 'destructive' | 'success' | 'warning'
+> = {
   pending: 'secondary',
   accepted: 'warning',
   rejected: 'destructive',

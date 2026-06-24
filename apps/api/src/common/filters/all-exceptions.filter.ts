@@ -6,7 +6,7 @@ import {
   HttpStatus,
 } from '@nestjs/common';
 import type { Request, Response } from 'express';
-import { Logger as PinoLogger } from 'nestjs-pino';
+import type { Logger as PinoLogger } from 'nestjs-pino';
 
 /**
  * Global exception filter — converts any unhandled error into a consistent

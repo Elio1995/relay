@@ -1,4 +1,4 @@
-import { type FactoryProvider } from '@nestjs/common';
+import type { FactoryProvider } from '@nestjs/common';
 import { EventBus } from '@relay/events';
 import { Logger as PinoLogger } from 'nestjs-pino';
 

@@ -13,7 +13,6 @@ export interface Actor {
  */
 @Injectable()
 export class AuthService {
-  // biome-ignore lint/suspicious/useAwait: kept async so the wired version doesn't change signatures
   async resolveActor(_token: string | null): Promise<Actor> {
     return { id: null, email: null };
   }

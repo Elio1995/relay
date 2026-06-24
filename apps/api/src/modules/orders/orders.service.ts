@@ -1,18 +1,14 @@
-import {
-  BadRequestException,
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectDataSource, InjectRepository } from '@nestjs/typeorm';
-import { type DataSource, type EntityManager, type Repository } from 'typeorm';
+import type { DataSource, EntityManager, Repository } from 'typeorm';
 
 import { ORDER_STATUS_TRANSITIONS, type OrderStatusValue } from '../../common/constants';
 import { AuditService } from '../audit/audit.service';
 import { EventsService } from '../events/events.service';
 
-import { CreateOrderDto } from './dto/create-order.dto';
-import { Order } from './order.entity';
+import type { CreateOrderDto } from './dto/create-order.dto';
 import { OrderItem } from './order-item.entity';
+import { Order } from './order.entity';
 
 @Injectable()
 export class OrdersService {
@@ -146,9 +142,7 @@ export class OrdersService {
 
     const allowed = ORDER_STATUS_TRANSITIONS[order.status];
     if (!allowed.includes(next)) {
-      throw new BadRequestException(
-        `Illegal order status transition: ${order.status} -> ${next}`,
-      );
+      throw new BadRequestException(`Illegal order status transition: ${order.status} -> ${next}`);
     }
 
     const before = { status: order.status };
