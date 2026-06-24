@@ -8,7 +8,9 @@ build/
 .next/
 out/
 coverage/
+.turbo/
 *.tsbuildinfo
+*.sqlite
 
 # Logs
 *.log
