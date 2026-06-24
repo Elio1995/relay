@@ -6,8 +6,21 @@ This repo exists as a deliberate, production-shape demonstration of how I build 
 
 ---
 
+## Screenshots
+
+![Orders dashboard](screenshots/01-orders.png)
+
+![Order detail with event timeline](screenshots/02-order-detail.png)
+
+![Audit log](screenshots/03-audit.png)
+
+![Swagger API docs](screenshots/04-swagger.png)
+
+---
+
 ## Table of contents
 
+- [Screenshots](#screenshots)
 - [What it does](#what-it-does)
 - [How it works](#how-it-works)
 - [Tech stack and why](#tech-stack-and-why)

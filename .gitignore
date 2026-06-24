@@ -37,3 +37,5 @@ lerna-debug.log*
 
 # Local bootstrap script — does not need to ship to consumers
 INIT_REPO.sh
+
+scripts/
